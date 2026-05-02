@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CEO Company OS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-shell">
+        <section class="auth-hero">
+          <div class="auth-brand">
+            <div class="mark">CEO</div>
+            <div>
+              <h1>Company OS</h1>
+              <p>Autonomous command center for every business you run.</p>
+            </div>
+          </div>
+
+          <div class="auth-headline">
+            <p class="eyebrow">Multi-business control</p>
+            <h2>Sign in once. Run leads, outreach, calls, meetings, and production from one place.</h2>
+          </div>
+
+          <div class="auth-preview">
+            <div>
+              <span>CEO Cycle</span>
+              <strong>Active</strong>
+            </div>
+            <div>
+              <span>Lead Sweep</span>
+              <strong>Canada + U.S.</strong>
+            </div>
+            <div>
+              <span>Approvals</span>
+              <strong>Email gated</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <p class="eyebrow">Secure workspace</p>
+            <h2>Welcome back</h2>
+            <p>Login to your saved business OS, or create a separate workspace for a new company.</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button id="login-tab" class="active" type="button">Login</button>
+            <button id="signup-tab" type="button">Sign Up</button>
+          </div>
+
+          <div id="auth-message" class="auth-message" hidden></div>
+
+          <form id="login-form" class="auth-form">
+            <label>Username <input id="login-username" autocomplete="username" value="sukh" /></label>
+            <label>Password <input id="login-password" type="password" autocomplete="current-password" value="Goraya" /></label>
+            <button class="primary auth-submit" type="submit">Enter Command Center</button>
+          </form>
+
+          <form id="signup-form" class="auth-form hidden">
+            <label>Business name <input id="signup-business" autocomplete="organization" placeholder="Goraya Web Studio" /></label>
+            <label>Your name <input id="signup-sender" autocomplete="name" placeholder="Sukhjinder Singh" /></label>
+            <label>Username <input id="signup-username" autocomplete="username" placeholder="letters, numbers, dot, dash, underscore" /></label>
+            <label>Password <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" /></label>
+            <button class="primary auth-submit" type="submit">Create Business OS</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">CEO</div>
+          <div>
+            <h1>Company OS</h1>
+            <p>Autonomous business command center</p>
+          </div>
+        </div>
+
+        <button class="nav active" data-section="command">Command Center</button>
+        <button class="nav" data-section="activity">Agent Activity</button>
+        <button class="nav" data-section="doctor">OS Doctor AI</button>
+        <button class="nav" data-section="calling">Calling Agent</button>
+        <button class="nav" data-section="meetings">Meetings</button>
+        <button class="nav" data-section="pipeline">Lead Pipeline</button>
+        <button class="nav" data-section="approvals">Approvals</button>
+        <button class="nav" data-section="sent">Approved Mail</button>
+        <button class="nav" data-section="production">Production</button>
+        <button class="nav" data-section="memory">Business Memory</button>
+
+        <details class="drawer" open>
+          <summary>Talk to a specialist</summary>
+          <select id="agent-select"></select>
+          <textarea id="direct-message" rows="4" placeholder="Ask a specialist directly"></textarea>
+          <button id="direct-send" class="secondary">Send to Specialist</button>
+          <div id="direct-log" class="direct-log"></div>
+        </details>
+
+        <section class="status">
+          <h2>Live Tools</h2>
+          <p id="health">Loading...</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">One-stop operating system</p>
+            <h2>CEO runs the company. Specialists execute the work.</h2>
+          </div>
+          <div class="actions">
+            <span id="account-pill" class="account-pill"></span>
+            <button id="refresh" class="ghost">Refresh</button>
+            <button id="run-cycle" class="primary">Run Full Cycle</button>
+            <button id="logout" class="ghost">Logout</button>
+          </div>
+        </header>
+
+        <section class="section active" id="command-section">
+          <div class="metrics" id="metrics"></div>
+
+          <section class="panel mail-panel">
+            <div class="panel-title">
+              <div>
+                <h3>Gmail Connection</h3>
+                <p>Sender account and delivery readiness for approved outreach emails.</p>
+              </div>
+              <button class="ghost nav-jump" data-section-target="approvals">Review Emails</button>
+            </div>
+            <div id="mail-status" class="mail-status"></div>
+            <div class="gmail-setup">
+              <label>Gmail sender <input id="gmail-from" value="sgoraya0007@gmail.com" /></label>
+              <label>Gmail App Password <input id="gmail-app-password" type="password" autocomplete="new-password" placeholder="16-character Google app password" /></label>
+              <label>SMTP host <input id="gmail-smtp-host" value="smtp.gmail.com" /></label>
+              <label>SMTP port <input id="gmail-smtp-port" type="number" value="465" /></label>
+              <label>Custom TLS CA file <input id="gmail-tls-ca-file" placeholder="C:\path\to\proxy-root-cert.pem" /></label>
+              <label class="check-field"><input id="gmail-allow-self-signed" type="checkbox" /> Allow self-signed Gmail TLS</label>
+              <button id="save-gmail" class="secondary">Save Gmail Setup</button>
+              <button id="test-gmail" class="ghost">Test Gmail Network</button>
+              <p>Use a Google App Password, not your normal Gmail password. If you see a self-signed certificate error, prefer a custom CA file. The self-signed option is only for local testing because it weakens certificate verification.</p>
+            </div>
+          </section>
+
+          <section class="panel command-panel">
+            <div class="panel-title">
+              <div>
+                <h3>CEO Autopilot</h3>
+                <p>The CEO discovers public leads, checks websites, assigns specialists, builds mockups, and queues external email approvals.</p>
+              </div>
+              <div class="inline-actions">
+                <label class="compact-field">Every <input id="autopilot-interval" type="number" min="10" max="240" value="30" /> min</label>
+                <button id="autopilot-toggle" class="secondary">Start Autopilot</button>
+              </div>
+            </div>
+            <div id="autopilot-status" class="autopilot-status"></div>
+          </section>
+
+          <section class="panel command-panel">
+            <div class="panel-title">
+              <div>
+                <h3>CEO Command</h3>
+                <p>Default command runs the whole business loop: research, leads, sales, production, marketing, finance, and support.</p>
+              </div>
+              <button id="approve-all" class="danger-soft">Approve All External</button>
+            </div>
+            <form id="ceo-form" class="ceo-form">
+              <textarea id="ceo-command" rows="4" placeholder="Run the full autonomous growth cycle across Canada and the United States: find public leads with no/weak/slow websites, draft outreach signed by Sukhjinder Singh, build mockups, and decide next jobs."></textarea>
+              <div class="quick-actions">
+                <button class="primary" type="submit">Run Operating Cycle</button>
+                <button type="button" class="mini-cycle secondary" data-command="find public leads across Canada and the United States, check slow or missing websites, find emails, and draft outreach">Internet Lead Sweep</button>
+                <button type="button" class="mini-cycle ghost" data-command="build a website mockup for the best current lead">Build Best Mockup</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-title">
+                <h3>CEO Log</h3>
+              </div>
+              <div id="ceo-log" class="log"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <h3>Next CEO Jobs</h3>
+              </div>
+              <div id="next-jobs" class="list"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Current Work Board</h3>
+              <button id="hide-failed" class="ghost">Hide Failed History</button>
+            </div>
+            <div id="task-list" class="task-grid"></div>
+          </section>
+        </section>
+
+        <section class="section" id="doctor-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>OS Doctor AI</h3>
+                <p>Claw-inspired diagnostics for model setup, Gmail, task flow, duplicate email safety, production output, and broken workflow issues.</p>
+              </div>
+              <div class="inline-actions">
+                <button id="refresh-doctor" class="ghost">Refresh</button>
+                <button id="run-doctor" class="primary">Run Doctor</button>
+              </div>
+            </div>
+            <form id="doctor-form" class="doctor-form">
+              <textarea id="doctor-prompt" rows="4" placeholder="Tell OS Doctor AI what is broken, slow, or confusing. Example: Gmail still fails, production pages are weak, or agents are not completing tasks."></textarea>
+              <button class="secondary" type="submit">Ask OS Doctor AI</button>
+            </form>
+            <div id="doctor-report" class="doctor-report"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Doctor Conversation</h3>
+            </div>
+            <div id="doctor-log" class="log"></div>
+          </section>
+        </section>
+
+        <section class="section" id="activity-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Live Agent Activity</h3>
+                <p>Each AI has its own live view with current status, recent tasks, messages, and waiting approvals.</p>
+              </div>
+              <button id="refresh-activity" class="ghost">Refresh Activity</button>
+            </div>
+            <div id="agent-activity-list" class="agent-activity-grid"></div>
+          </section>
+        </section>
+
+        <section class="section" id="calling-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Phone Number Connection</h3>
+                <p>Connect a TwiML-compatible phone number to this webhook. The customer will call the number and speak to the Calling Agent flow.</p>
+              </div>
+              <button id="copy-voice-webhook" class="ghost">Copy Webhook</button>
+            </div>
+            <div id="phone-setup" class="phone-setup"></div>
+            <div class="phone-number-form">
+              <label>Calling Agent phone number <input id="business-calling-number" placeholder="+1 555 555 0100" /></label>
+              <button id="save-calling-number" class="secondary">Save Number</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Calling Agent</h3>
+                <p>Use this during a customer call. The agent explains website issues professionally, suggests fixes, and books meetings only after 4pm on weekdays or on weekends.</p>
+              </div>
+              <button id="refresh-calling" class="ghost">Refresh</button>
+            </div>
+            <div class="calling-layout">
+              <form id="calling-form" class="calling-form">
+                <label>Customer business name <input id="call-company" placeholder="Enter business name from the call" /></label>
+                <label>Caller name <input id="call-name" placeholder="Customer name" /></label>
+                <div class="email-grid">
+                  <label>Email <input id="call-email" placeholder="customer@example.com" /></label>
+                  <label>Phone <input id="call-phone" placeholder="Customer phone" /></label>
+                </div>
+                <label>Call notes <textarea id="call-notes" rows="4" placeholder="What is the customer asking about?"></textarea></label>
+                <div class="quick-actions">
+                  <button class="primary" type="submit">Prepare Call Response</button>
+                  <button id="book-meeting" class="secondary" type="button">Book Best Meeting</button>
+                </div>
+              </form>
+              <section class="call-output">
+                <div id="call-response" class="call-response"></div>
+                <div id="call-slots" class="meeting-slots"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>Calling Agent Conversation</h3>
+            </div>
+            <div id="calling-log" class="log"></div>
+          </section>
+        </section>
+
+        <section class="section" id="meetings-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Fixed Meetings</h3>
+                <p>Booked customer meetings. The scheduler only books weekdays after 4pm or weekend slots.</p>
+              </div>
+              <button id="refresh-meetings" class="ghost">Refresh Meetings</button>
+            </div>
+            <div id="meeting-list" class="meeting-list"></div>
+          </section>
+        </section>
+
+        <section class="section" id="pipeline-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Lead Pipeline</h3>
+                <p>Public leads discovered from business listings and websites. Website gaps are measured before outreach is drafted.</p>
+              </div>
+              <button class="primary mini-cycle" data-command="find more public leads in Canada and the United States and draft outreach">Find More Leads</button>
+            </div>
+            <div id="lead-list" class="lead-grid"></div>
+          </section>
+        </section>
+
+        <section class="section" id="approvals-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>External Approval Queue</h3>
+                <p>Only waiting customer emails stay here. Approved emails move to Approved Mail.</p>
+              </div>
+              <button id="approve-all-2" class="danger-soft">Approve All Ready Emails</button>
+            </div>
+            <div id="approval-list" class="list"></div>
+          </section>
+        </section>
+
+        <section class="section" id="sent-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Approved Mail</h3>
+                <p>Every approved/sent outreach email is stored here with recipient, company, body, and delivery result.</p>
+              </div>
+              <button id="refresh-sent" class="ghost">Refresh Mail</button>
+            </div>
+            <div id="sent-mail-list" class="sent-mail-grid"></div>
+          </section>
+        </section>
+
+        <section class="section" id="production-section">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Production</h3>
+                <p>Mockups and deliverables generated by Production AI for the best prospects or customer requests.</p>
+              </div>
+              <button class="primary mini-cycle" data-command="build a website mockup for the best current lead">Build Website Mockup</button>
+            </div>
+            <div id="production-list" class="list"></div>
+          </section>
+        </section>
+
+        <section class="section" id="memory-section">
+          <section class="panel form-panel">
+            <div class="panel-title">
+              <div>
+                <h3>Business Memory</h3>
+                <p>The CEO uses this for targeting, outreach, production, and operating decisions.</p>
+              </div>
+              <button id="save-business" class="primary">Save Memory</button>
+            </div>
+            <label>Business name <input id="business-name" /></label>
+            <label>Your sender name <input id="business-sender" /></label>
+            <label>Calling Agent phone number <input id="business-phone" placeholder="+1 555 555 0100" /></label>
+            <label>Offer <textarea id="business-offer" rows="4"></textarea></label>
+            <label>Ideal customer <textarea id="business-customer" rows="4"></textarea></label>
+            <label>Goal <textarea id="business-goal" rows="4"></textarea></label>
+            <label>Rules <textarea id="business-rules" rows="4"></textarea></label>
+            <label>Lead regions <input id="business-regions" /></label>
+            <label>Target cities <textarea id="business-cities" rows="3"></textarea></label>
+            <label>Target niches <textarea id="business-niches" rows="3"></textarea></label>
+            <label>Known data <textarea id="business-data" rows="5"></textarea></label>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

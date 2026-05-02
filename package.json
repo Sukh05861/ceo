@@ -1,0 +1,14 @@
+{
+  "name": "goraya-company-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-business CEO Company OS with AI agents, approvals, leads, meetings, and calling-agent webhooks.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
